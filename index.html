@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1d2b24" />
+  <meta name="description" content="Generate cozy jungle wallpapers with a hidden sloth. Offline-first, exportable PNGs." />
+  <title>Sloth Canopy Wallpaper</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Sloth Canopy Wallpaper</h1>
+      <p class="sub">A slow little wallpaper forge: jungle palettes, gentle grain, and one hidden sloth.</p>
+    </div>
+    <div class="badge">100% offline · no accounts · PNG export</div>
+  </header>
+
+  <main class="grid">
+    <section class="panel">
+      <div class="canvasWrap">
+        <canvas id="c" width="1200" height="675" aria-label="Generated wallpaper"></canvas>
+        <div class="hint" id="hint"></div>
+      </div>
+      <div class="row">
+        <button id="random">Randomize</button>
+        <button id="rerollSloth" class="secondary" title="Keep the vibe; move the sloth">Move sloth</button>
+        <button id="download" class="secondary">Download PNG</button>
+        <button id="copyLink" class="secondary">Copy link</button>
+      </div>
+      <details class="details">
+        <summary>How it works</summary>
+        <ul>
+          <li>Everything is generated locally in your browser (seeded RNG).</li>
+          <li>Share links are read-only snapshots of the seed + settings.</li>
+          <li>Your saved wallpapers live only in this device (localStorage).</li>
+        </ul>
+      </details>
+    </section>
+
+    <aside class="panel">
+      <h2>Settings</h2>
+      <div class="field">
+        <label for="palette">Palette</label>
+        <select id="palette"></select>
+      </div>
+
+      <div class="field">
+        <label for="ratio">Aspect ratio</label>
+        <select id="ratio">
+          <option value="16:9" selected>16:9 (desktop)</option>
+          <option value="9:16">9:16 (phone)</option>
+          <option value="4:3">4:3</option>
+          <option value="1:1">1:1</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="size">Export size</label>
+        <select id="size">
+          <option value="1280">1280 px wide</option>
+          <option value="1920" selected>1920 px wide</option>
+          <option value="2560">2560 px wide</option>
+          <option value="3840">3840 px wide (4K)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="check">
+          <input type="checkbox" id="showSlothHint" />
+          Show “sloth hint” overlay
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="save" class="secondary">Save to my grove</button>
+        <button id="clear" class="ghost">Clear saved</button>
+      </div>
+
+      <h2>My grove</h2>
+      <div id="saved" class="saved"></div>
+
+      <footer class="foot">
+        <div class="small">
+          Tip: install this as an app. It’s a tiny wallpaper workshop that works on planes, trains, and “my Wi‑Fi is tired.”
+        </div>
+      </footer>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
